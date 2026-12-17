@@ -1,17 +1,20 @@
-# Jupyter Notebooks
+# Notebooks
 
-This directory contains the Jupyter Notebook files used throughout the development and experimentation of the lung disease classification research project.
+This directory contains Jupyter notebooks used during development of the lung disease classification project (chest X-ray, 4 classes: COVID-19, Normal, Pneumonia, Tuberculosis).
 
-## Notebooks
+## Contents
 
-### 1. Densenet_Implementation_Updated (1).ipynb
+### `DenseNet121_TransferLearning_Experiments.ipynb` (main)
+**Transfer learning** implementation using **DenseNet-121** with ImageNet pre-trained weights (via `tensorflow.keras.applications.DenseNet121`). This notebook covers the experiment pipeline used to produce the reported results in `../Results/`, including comparisons across:
+- Baseline (original images)
+- Histogram Equalization (HE)
+- CLAHE (Contrast Limited Adaptive Histogram Equalization)
 
-This notebook contains the initial implementation of the DenseNet-121 model without transfer learning. It represents the earlier stage of the project, before incorporating pretrained weights.
+> The quantitative results and figures in the repository are based on these transfer learning experiments.
 
-### 2. Densenet_Implementation_Full_TransferLearning.ipynb
+### `DenseNet121_No_TransferLearning.ipynb` (reference)
+Earlier/reference implementation exploring a DenseNet-121–style model **without ImageNet transfer learning** (custom/scratch-style training setup as implemented in the notebook). Kept for experimentation history and comparison.
 
-This notebook contains the updated implementation using transfer learning with a pretrained DenseNet-121 model. It includes experiments conducted using original chest X-ray images, Histogram Equalization and CLAHE.
-
-## Purpose
-
-These notebooks document the development of the classification model and the experiments conducted to investigate the effect of image enhancement on lung disease classification performance.
+## Notes
+- Notebooks were developed in **Google Colab** (GPU runtimes such as T4); you may need to adjust file paths (e.g., Drive paths) for local execution.
+- The dataset is not stored in this repository. See `../data/README.md` for access instructions and licensing notes.

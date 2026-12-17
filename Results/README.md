@@ -1,28 +1,43 @@
-# Experimental Results
+# Results (Transfer Learning Experiments)
 
-This directory contains the evaluation results and visual outputs obtained from the lung disease classification experiments using DenseNet-121 with transfer learning.
+This directory contains evaluation outputs from **DenseNet-121 transfer learning** experiments for multi-class chest X-ray classification (COVID-19, Normal, Pneumonia, Tuberculosis).
 
 ## Experiments
 
-The results are organised according to three experimental conditions:
+Results are organized by experiment condition:
 
-1. **Baseline:** Classification using original chest X-ray images.
-2. **Histogram Equalization (HE):** Classification using histogram-equalized images.
-3. **CLAHE:** Classification using Contrast Limited Adaptive Histogram Equalization.
+1. **Experiment 1 — Baseline (original images)**
+2. **Experiment 2 — Histogram Equalization (HE)**
+3. **Experiment 3 — CLAHE (Contrast Limited Adaptive Histogram Equalization)**
 
-## Directory Structure
+## Contents
 
-- `confusion_matrices/`: Confusion matrices generated for each experiment.
-- `classification_reports/`: Classification reports containing precision, recall, F1-score and support.
-- `predictions/`: Saved model predictions on test images.
-- `visual_comparisons/`: Visual comparisons of original and enhanced chest X-ray images.
+### Confusion matrices
+Located in `Confusion_Matrix/`:
+- `confusion_metric_1.png`
+- `confusion_metrics_2.png`
+- `confusion_metric_3.png`
 
-## Overall Test Accuracy
+### Evaluation metric visualizations
+Located in `Evaluation_Matrix/`:
+- `evaluation_metrix_1.png`
+- `evaluation_metric_2.png`
+- `evaluation_metric_3.png`
 
-| Experiment | Accuracy |
+### Training/validation accuracy curves
+Located in `Loss curve/`:
+- `Experiment 1 Loss and validation accuracy curve/` (`training_accuracy_1.png`, `validation_accuracy_1.png`)
+- `Experiment 2 Loss and validation accuracy curve/` (`training_accuracy_2.png`, `validation_accuracy_2.png`)
+- `Experiment 3 Loss and validation accuracy curve/` (`training_accuracy_3.png`, `validation_accuracy_3.png`)
+
+## Summary (Test Accuracy)
+
+| Experiment | Test Accuracy |
 |---|---:|
-| Baseline | 91.05% |
-| Histogram Equalization | 90.53% |
+| Baseline (Original) | 91.05% |
+| Histogram Equalization (HE) | 90.53% |
 | CLAHE | 91.58% |
 
-CLAHE achieved the highest test accuracy among the three experimental conditions.
+**Best performing setup:** CLAHE (91.58% test accuracy).
+
+> Note: File/folder naming in this directory reflects the original export structure from the experimentation environment.
